@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+<title>Simple JS</title>
+</head>
+<body>
+<div id="target"></div>
+<script>
+window.onload = function () {
+  var target = document.getElementById("target");
+
+  /* Part 2 ข้อ1 */
+  var persons = [];
+
+  while (true) {
+    var input = window.prompt('Enter "name age" or Stop/End:');
+    if (input === null) continue;
+
+    input = input.trim();
+    if (input.length === 0) continue;
+
+    if (input === "Stop" || input === "End") {
+      alert("การรับข้อมูลเสร็จสิ้นแล้ว");
+      break;
+    }
+
+    // สมมติชื่อภาษาอังกฤษ ไม่มีช่องว่างในชื่อ
+    var parts = input.split(/\s+/);
+    if (parts.length < 2) continue;
+
+    var name = parts[0];
+    var age = parseInt(parts[1], 10);
+    if (isNaN(age)) continue;
+
+    persons.push({ name: name, age: age });
+  }
+
+  /* Part 2 ข้อ2 */
+  function showList(personsArr) {
+    //Hint2: เคลียร์ของเก่าก่อนทุกครั้ง
+    target.innerHTML = "";
+
+    // แสดงชื่อ+อายุ
+    for (var i = 0; i < personsArr.length; i++) {
+      var line = document.createElement("div");
+      line.textContent = personsArr[i].name + " " + personsArr[i].age;
+      target.appendChild(line);
+    }
+
+    // สรุปผล
+    if (personsArr.length > 0) {
+      var maxAge = personsArr[0].age;
+      var minAge = personsArr[0].age;
+      var sum = 0;
+
+      for (var j = 0; j < personsArr.length; j++) {
+        var a = personsArr[j].age;
+        if (a > maxAge) maxAge = a;
+        if (a < minAge) minAge = a;
+        sum += a;
+      }
+
+      var avg = sum / personsArr.length;
+
+      var summary = document.createElement("div");
+      summary.innerHTML =
+        "<br>" +
+        "Total persons: " + personsArr.length + "<br>" +
+        "Max age: " + maxAge + "<br>" +
+        "Min age: " + minAge + "<br>" +
+        "Average age: " + avg.toFixed(2) + "<br>";
+      target.appendChild(summary);
+    }
+
+    // เพิ่ม <ol><li> แสดงทุก properties ของแต่ละ object
+    var ol = document.createElement("ol");
+
+    for (var k = 0; k < personsArr.length; k++) {
+      var personLi = document.createElement("li");
+      personLi.textContent = "Person " + (k + 1);
+
+      var innerOl = document.createElement("ol");
+      for (var key in personsArr[k]) {
+        var propLi = document.createElement("li");
+        propLi.textContent = key + ": " + personsArr[k][key];
+        innerOl.appendChild(propLi);
+      }
+
+      personLi.appendChild(innerOl);
+      ol.appendChild(personLi);
+    }
+
+    target.appendChild(ol);
+  }
+
+  // เรียกใช้ showList ตามข้อ 2
+  showList(persons);
+};
+</script>
+
+</body>
+</html>
